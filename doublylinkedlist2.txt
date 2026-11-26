@@ -1,0 +1,148 @@
+#include<stdio.h>
+#include<stdlib.h>
+struct Node
+{
+    int data;
+    struct Node*prev;
+    struct Node*next;
+};
+struct Node*head=NULL;
+/*1.Insert at Beginning*/
+void insertBeginning(int value)
+{
+    struct Node*newNode;
+    newNode =(struct Node*)malloc(sizeof(struct Node));
+    newNode ->data = value;
+    newNode ->prev = NULL;
+    newNode ->next = head;
+    if(head !=NULL)
+    {
+        head->prev =newNode;
+
+    }
+    head=newNode;
+}
+    /*2.Insert at End */
+    void insertEnd(int value)
+    {
+        struct Node*newNode;
+        struct Node*temp;
+        newNode =(struct Node*)malloc(sizeof(struct Node));
+        newNode->data = value;
+        newNode->next=NULL;
+        if(head ==NULL)
+        {
+            newNode->prev=NULL;
+            head=newNode;
+            return;
+        }
+        temp=head;
+        while(temp->next!=NULL)
+        {
+            temp=temp->next;
+        }
+        temp->next = newNode;
+        newNode->prev =temp;
+    }
+    /*3.Display Forward*/
+    void displayForward()
+    {
+        struct Node*temp = head;
+        printf("Forward: ");
+        while(temp!=NULL)
+        {
+            printf("%d",temp->data);
+            temp = temp->next;
+        }
+        printf("\n");
+    }
+    /*4.Delete a Node*/
+    void deleteNode(int value)
+    {
+
+        struct Node*temp=head;
+    while(temp!=NULL &&temp->data!=value)
+    {
+        temp = temp->next;
+    }
+    if(temp==NULL)
+    {
+        printf("Node not found\n");
+        return;
+    }
+    if (temp->prev!=NULL)
+    {
+        temp->prev->next =temp->next;
+    }
+    else
+    {
+        head=temp->next;
+    }
+    if(temp->next!=NULL)
+    {
+        temp->next->prev=temp->prev;
+    }
+    free (temp);
+}
+/*5.Display Reverse*/
+void displayReverse()
+{
+    struct Node*temp=head;
+    if(temp ==NULL){
+        printf("LIst is empty\n");
+        return;
+    }
+while (temp->next!=NULL)
+{
+    temp=temp->next;
+}
+printf("Reverse: ");
+while(temp!=NULL)
+{
+    printf("%d",temp->data);
+    temp=temp->prev;
+}
+printf("\n");
+}
+int main(){
+    int choice,value;
+    while(1) {
+        printf("\n1. InsertBeginning");
+        printf("\n2. InsertEnd");
+        printf("\n3.Display Forward");
+        printf("\n4.Delete Node");
+        printf("\n5.Display Reverse");
+        printf("\n6.Exit");
+        printf("\nEnter choice: ");
+        scanf("%d",&choice);
+        switch(choice) {
+            case 1:
+
+               printf("Enter value: ");
+               scanf("%d",&value);
+               insertBeginning(value);
+                break;
+            case 2:
+               printf("Enter value: ");
+               scanf("%d",&value);
+               insertEnd(value);
+               break;
+            case 3:
+               displayForward();
+               break;
+            case 4:
+               printf("Enter value to delete: ");
+               scanf("%d",&value);
+               deleteNode(value);
+               break;
+            case 5:
+               displayReverse();
+               break;
+            case 6:
+               return 0;
+            default:
+               printf("Invalid choice");
+        }
+    }
+}
+
